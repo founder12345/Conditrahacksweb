@@ -1,0 +1,39 @@
+{
+  "name": "conditrahacksweb",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "npm run lint && npm run typecheck",
+    "build": "next build --webpack",
+    "dev": "next dev",
+    "start": "next start",
+    "lint": "eslint app",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founder12345/Conditrahacksweb.git"
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/founder12345/Conditrahacksweb/issues"
+  },
+  "homepage": "https://github.com/founder12345/Conditrahacksweb#readme",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "lucide-react": "^1.95.0",
+    "next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

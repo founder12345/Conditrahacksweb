@@ -1,0 +1,27 @@
+# Conditra Hacks
+
+A standalone Paris student community site using Next.js App Router, TypeScript, Tailwind CSS, Lucide and locally served Inter. The mark comes from Conditra’s public /conditra-hacks-logo.svg. The tower is an original SVG, with illustrative connections and no member data.
+
+## Development
+
+Use Node 24 and run `npm ci`, then `npm run dev`. Run `npm test` for ESLint and TypeScript and `npm run build` for the production bundle. Run `npm start` after building.
+
+## Vercel
+
+After founder approval, import this repository using the Next.js preset, root directory and default build settings. Configuration is read at build time. Redeploy after changes.
+
+| Variable | Purpose |
+| --- | --- |
+| SITE_URL | Canonical HTTPS origin without a trailing slash. Defaults to the Vercel project production URL and falls back to localhost for local development. |
+| LINKEDIN_URL | Verified organization HTTPS LinkedIn URL. The link stays hidden until set. |
+| FEE_INFO | Approved FAQ response about fees. |
+| TIME_INFO | Approved FAQ response about time commitment. |
+| HACKS_EMAIL | Official application inbox. Visible to visitors once enabled. |
+| RETENTION_NOTICE | Approved public sentence stating when applications are deleted. |
+| REVIEW_APPROVED | Set to true only after appropriate adult and legal review of collection, privacy disclosures, consent requirements and retention for minors. |
+
+## Application privacy
+
+The application form stays closed unless the last three settings are supplied, including a valid inbox and explicit approval. There is no application API, database or analytics. Answers stay in the browser until the visitor opens a mail draft. The applicant must send it manually. Mail clients can truncate long drafts or be unavailable. The inbox is also shown for direct email.
+
+Before enabling, confirm the review process and eligibility copy. Check hosting and email provider privacy terms, restrict mailbox access to authorized reviewers, enable MFA and establish a deletion schedule covering copies, backups and trash. Reviewers must handle access and deletion requests and enforce the published retention window. Verify the form on staging using synthetic data, including required fields, optional link validation and draft contents. Never put applicant data in GitHub or deployment logs.
