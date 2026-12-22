@@ -1,4 +1,4 @@
-import { origin } from "./site";
+import { home } from "./seo";
 export default function sitemap() {
-  return [{ url: origin }];
+  return [{ url: home }];
 }

@@ -1,4 +1,4 @@
-import { origin } from "./site";
+import { origin } from "./seo";
 export default function robots() {
   return {
     rules: { userAgent: "*", allow: "/" },

@@ -502,12 +502,12 @@ select {
   html {
     scroll-behavior: smooth;
   }
-  .hero {
-    animation: appear 0.65s ease-out;
+  .network {
+    animation: appear 0.35s ease-out;
   }
   @keyframes appear {
     from {
-      opacity: 0;
+      opacity: 0.85;
       transform: translateY(8px);
     }
   }

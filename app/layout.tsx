@@ -1,14 +1,30 @@
 import "@fontsource-variable/inter/index.css";
 import "./style.css";
-import { origin } from "./site";
-export const metadata = {
+import type { Metadata } from "next";
+import { origin, home, title, description } from "./seo";
+export const metadata: Metadata = {
   metadataBase: new URL(origin),
-  title: "Conditra Hacks — The Most Cracked High Schoolers in Paris",
-  description:
-    "A student-led collective bringing together ambitious high school builders across Paris to compete in hackathons, build technology and explore entrepreneurship.",
+  title,
+  description,
   icons: { icon: "/mark.svg" },
-  alternates: { canonical: "/" },
-  twitter: { card: "summary_large_image" },
+  alternates: { canonical: home },
+  openGraph: {
+    type: "website",
+    siteName: "Conditra Hacks",
+    url: home,
+    title,
+    description,
+  },
+  twitter: { card: "summary_large_image", title, description },
+  robots:
+    process.env.VERCEL_ENV === "preview"
+      ? { index: false }
+      : {
+          index: true,
+          follow: true,
+          googleBot: { "max-image-preview": "large" },
+        },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

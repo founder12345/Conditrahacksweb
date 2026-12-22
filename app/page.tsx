@@ -1,3 +1,5 @@
+import { preload } from "react-dom";
+import { linkedin, structuredData } from "./seo";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -100,9 +102,19 @@ export default function Home() {
     /^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(inbox)
       ? inbox
       : "";
-  const linkedin = process.env.LINKEDIN_URL;
+  preload("/tower.webp", {
+    as: "image",
+    type: "image/webp",
+    fetchPriority: "high",
+  });
   return (
     <div id="home">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <a href="#main" className="sr-only focus:not-sr-only">
         Skip to content
       </a>
@@ -150,10 +162,10 @@ export default function Home() {
                 <em>Build something real.</em>
               </h2>
               <p>
-                Conditra Hacks is a selective community of high school students
-                across Île-de-France. We bring code, design and entrepreneurship
-                to the same table. Find a teammate, ask a better question and
-                learn by building together.
+                Conditra Hacks is a selective, student-led community for high school
+                students in Paris and across Île-de-France. Find teammates for
+                hackathons, design an app or build your first AI prototype
+                together.
               </p>
             </div>
           </div>
@@ -305,9 +317,7 @@ export default function Home() {
         >
           {email || "Contact Conditra"}
         </a>
-        {linkedin && /^https:\/\/(www\.)?linkedin\.com\//.test(linkedin) && (
-          <a href={linkedin}>LinkedIn</a>
-        )}
+        {linkedin && <a href={linkedin}>LinkedIn</a>}
         <a href="https://conditraweb.vercel.app">Conditra ↗</a>
         <details id="privacy">
           <summary>

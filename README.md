@@ -12,7 +12,7 @@ After founder approval, import this repository using the Next.js preset, root di
 
 | Variable | Purpose |
 | --- | --- |
-| SITE_URL | Canonical HTTPS origin without a trailing slash. Defaults to the Vercel project production URL and falls back to localhost for local development. |
+| SITE_URL | Canonical HTTPS origin without a trailing slash. Defaults to the Vercel project production URL and falls back to https://conditrahacksweb.vercel.app. Set this explicitly for a custom domain. |
 | LINKEDIN_URL | Verified organization HTTPS LinkedIn URL. The link stays hidden until set. |
 | FEE_INFO | Approved FAQ response about fees. |
 | TIME_INFO | Approved FAQ response about time commitment. |
@@ -36,3 +36,7 @@ convert /tmp/tower.png -resize 1500x1500 -quality 93 public/tower.webp
 ```
 
 The SVG in `app/Network.tsx` places the two halves of each orbit behind and in front of the render. Adjust its contact shadows if changing the camera.
+
+## Search visibility
+
+After a production build, run `node tests/seo.mjs` to validate the generated HTML, robots file and sitemap. Vercel preview builds use noindex. When changing domains, update SITE_URL, redirect the previous domain and verify the new origin in Google Search Console. For HTML tag verification, set GOOGLE_SITE_VERIFICATION to the content token, rebuild, then verify ownership and submit /sitemap.xml. No applicant information is needed.
