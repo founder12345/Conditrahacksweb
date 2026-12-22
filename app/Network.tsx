@@ -1,132 +1,83 @@
-// A triangulated tower and a loose mesh of connections across the city.
+const orbits = [
+  { angle: -22, radius: 238, height: 66, phase: 2.45 },
+  { angle: 28, radius: 208, height: 58, phase: 0.63 },
+];
+
+function Orbit({ front }: { front: boolean }) {
+  return orbits.map(({ angle, radius, height, phase }, index) => {
+    const direction = front ? 1 : -1;
+    return (
+      <g key={angle} transform={`translate(260 242) rotate(${angle})`}>
+        <path
+          d={`M${-radius} 0 A${radius} ${height} 0 0 ${front ? 0 : 1} ${radius} 0`}
+          fill="none"
+          stroke={front ? "#797f65" : "#b8bca9"}
+          strokeWidth=".95"
+        />
+        {[phase, phase + (index ? 1.77 : -2.2)].map((t, i) => (
+          <circle
+            key={t}
+            cx={radius * Math.cos(t) * direction}
+            cy={height * Math.sin(t) * direction}
+            r={i ? 4 : front ? 11 : 8}
+            fill={i ? "url(#iron)" : "url(#sage)"}
+          />
+        ))}
+      </g>
+    );
+  });
+}
+
 export default function Network() {
-  const nodes: number[][] = [],
-    lines: string[] = [];
-  function link(a: number[], b: number[]) {
-    lines.push(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`);
-  }
-  const levels = [
-    [25, 0],
-    [61, 6],
-    [82, 17],
-    [95, 14],
-    [128, 17],
-    [164, 21],
-    [201, 28],
-    [235, 37],
-    [247, 48],
-    [260, 45],
-    [297, 61],
-    [333, 80],
-    [347, 94],
-    [360, 92],
-    [390, 112],
-    [422, 141],
-    [459, 185],
-  ];
-  for (const side of [-1, 1]) {
-    let prev: number[][] = [];
-    levels.forEach(([y, w], i) => {
-      const gap = i < 10 ? 0 : i < 14 ? (i - 9) * 8 : [56, 84, 108][i - 14];
-      const row = Array.from({ length: i < 2 ? 1 : i < 6 ? 2 : 3 }, (_, j) => [
-        260 + side * (gap + ((w - gap) * j) / (i < 6 ? 1 : 2)),
-        y,
-      ]);
-      row.forEach((p, j) => {
-        if (j) link(row[j - 1], p);
-        for (const k of [j, j + (i % 2 ? 1 : -1)])
-          if (prev[k]) link(prev[k], p);
-        if (side === 1 || p[0] !== 260) nodes.push(p);
-      });
-      if (i === 11 || i === 12 || i === 13) link(row[0], [260 - side * gap, y]);
-      prev = row;
-    });
-  }
-  const cloud = [
-    [26, 298],
-    [69, 210],
-    [107, 316],
-    [54, 397],
-    [131, 169],
-    [91, 104],
-    [183, 89],
-    [160, 248],
-    [211, 181],
-    [139, 367],
-    [77, 274],
-    [34, 155],
-    [191, 32],
-    [322, 114],
-    [396, 75],
-    [353, 195],
-    [454, 159],
-    [408, 245],
-    [485, 270],
-    [367, 305],
-    [448, 349],
-    [506, 406],
-    [407, 404],
-    [479, 99],
-    [296, 52],
-    [17, 455],
-    [499, 461],
-  ];
-  const all = [...nodes, ...cloud];
   return (
     <svg
       className="network"
-      viewBox="0 0 520 510"
+      viewBox="0 0 520 520"
       role="img"
-      aria-label="Connected points forming the Eiffel Tower"
+      aria-label="Three-dimensional Eiffel Tower surrounded by orbiting network nodes"
     >
       <defs>
-        <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
-          <circle cx="5" cy="8" r=".85" fill="#c6c6ba" />
+        <radialGradient id="sage" cx=".28" cy=".2" r=".82">
+          <stop stopColor="#f4ffd0" />
+          <stop offset=".48" stopColor="#c5db85" />
+          <stop offset="1" stopColor="#718048" />
+        </radialGradient>
+        <radialGradient id="iron" cx=".28" cy=".2" r=".8">
+          <stop stopColor="#97988c" />
+          <stop offset="1" stopColor="#131411" />
+        </radialGradient>
+        <radialGradient id="ground">
+          <stop stopColor="#383c22" stopOpacity=".33" />
+          <stop offset="1" stopColor="#383c22" stopOpacity="0" />
+        </radialGradient>
+        <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse">
+          <circle cx="5" cy="8" r=".75" fill="#c6c6ba" />
         </pattern>
       </defs>
-      <rect width="520" height="480" fill="url(#dots)" />
-      <g fill="none" stroke="#828477" strokeWidth=".7">
-        <circle cx="260" cy="258" r="205" strokeDasharray="3 5" />
-        <path d="M260 4V480 M10 459H510 M32 247H488" strokeDasharray="4 5" />
-        {cloud.map(([x, y], i) => (
-          <path
-            key={i}
-            opacity=".53"
-            d={all
-              .filter(
-                ([a, b], k) =>
-                  k < i + nodes.length && Math.hypot(x - a, y - b) < 139,
-              )
-              .filter((_, j) => j % 2 === 0)
-              .map(([a, b]) => `M${x} ${y}L${a} ${b}`)
-              .join("")}
-          />
-        ))}
-        <path d={lines.join("")} stroke="#24271f" strokeWidth="1.25" />
-      </g>
-      {all.map(([x, y], i) => {
-        const accent =
-          i === 0 ||
-          ([169, 195, 247, 349, 390, 104, 75, 298, 128].includes(y) &&
-            x !== 260 &&
-            i % 3 !== 1);
-        return (
-          <g key={i}>
-            {accent && (
-              <circle className="pulse" cx={x} cy={y} r="12" fill="#c9db8d" />
-            )}
-            <circle
-              cx={x}
-              cy={y}
-              r={accent ? 5 : i % 4 === 0 ? 4 : 2.6}
-              fill="#171814"
-            />
-          </g>
-        );
-      })}
+      <rect x="14" y="24" width="492" height="435" fill="url(#grid)" />
+      <circle
+        cx="260"
+        cy="242"
+        r="205"
+        stroke="#babcb0"
+        strokeDasharray="3 5"
+        fill="none"
+      />
+      <ellipse cx="273" cy="442" rx="195" ry="38" fill="url(#ground)" />
+      {[
+        [136, 450],
+        [297, 466],
+        [381, 433],
+        [215, 418],
+      ].map(([x, y]) => (
+        <ellipse key={x} cx={x} cy={y} rx="44" ry="9" fill="url(#ground)" />
+      ))}
+      <Orbit front={false} />
+      <image href="/tower.webp" x="10" y="-8" width="500" height="500" />
+      <Orbit front />
       <text
         x="260"
-        y="505"
+        y="507"
         textAnchor="middle"
         fontSize="11"
         letterSpacing="2"

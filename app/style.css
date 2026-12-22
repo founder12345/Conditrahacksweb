@@ -505,9 +505,6 @@ select {
   .hero {
     animation: appear 0.65s ease-out;
   }
-  .pulse {
-    animation: appear 1.4s ease-out;
-  }
   @keyframes appear {
     from {
       opacity: 0;
