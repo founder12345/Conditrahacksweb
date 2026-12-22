@@ -517,3 +517,8 @@ select {
     transition: none !important;
   }
 }
+.statusdot{width:7px;height:7px;border-radius:50%;background:#7f8b56}
+.apply-layout{display:grid;grid-template-columns: minmax(0, .8fr) minmax(0,1.2fr);gap:8%;padding-block:clamp(48px,7vw,100px)}
+.apply-layout h1{font-size:clamp(52px,6vw,92px);white-space:normal}.apply-layout small{margin-top:24px}.application,.receipt{border-top:1px solid var(--ink);padding-top:24px}
+.application legend{font-size:25px;letter-spacing:-.05em}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.application input,.application select,.application textarea{border-radius:5px}.fine,.notice{font-size:14px}.fine{margin:24px 0}.fine a,.receipt a{text-decoration:underline}.notice{background:#e8ebdb;padding:14px 18px;margin-bottom:20px}.application button:disabled{opacity:.55;cursor:default}.receipt p{margin-bottom:20px}
+@media(max-width:767px){.apply-layout{display:block}.application,.receipt{margin-top:40px}.fields{grid-template-columns:1fr}}

@@ -1,13 +1,8 @@
 import Image from "next/image";
-import {
-  ArrowUpRight,
-  ArrowDown,
-  ArrowRight,
-  Plus,
-  MapPin,
-} from "lucide-react";
+import { ArrowUpRight, ArrowDown, ArrowRight, Plus } from "lucide-react";
 import Network from "./Network";
-import { Apply, Navigation } from "./Controls";
+import { applicationsOpen } from "./apply/availability";
+import { Navigation } from "./Controls";
 import { interests } from "./site";
 
 const activities = [
@@ -116,7 +111,10 @@ export default function Home() {
         <section className="wrap hero">
           <div>
             <div className="location">
-              <MapPin size={15} /> Paris, France · Student-led · Independent
+              <span className="statusdot" />
+              {applicationsOpen()
+                ? "Applications open"
+                : "Applications currently paused"}
             </div>
             <h1>
               The most cracked
@@ -126,15 +124,16 @@ export default function Home() {
               in <em>Paris.</em>
             </h1>
             <p>
-              We’re bringing together ambitious young builders across Paris to
-              compete, create and build what comes next.
+              A collective of ambitious young builders across Paris and
+              Île-de-France. Build real products, compete in hackathons and
+              collaborate with exceptional people.
             </p>
             <div className="actions">
-              <a className="btn" href="#apply">
+              <a className="btn" href="/apply">
                 Apply to join <ArrowUpRight size={19} />
               </a>
               <a href="#about">
-                Explore our mission <ArrowDown size={16} />
+                Explore Conditra Hacks <ArrowDown size={16} />
               </a>
             </div>
           </div>
@@ -261,12 +260,9 @@ export default function Home() {
                 If you’re in high school, based in or around Paris, and
                 genuinely enjoy building things, we’d like to hear from you.
               </p>
-              <Apply email={email} retention={retention} />
-              {!email && (
-                <small>
-                  Applications aren’t open yet. You can preview what we’ll ask.
-                </small>
-              )}
+              <a className="btn" href="/apply">
+                Apply to join <ArrowUpRight size={18} />
+              </a>
             </div>
           </div>
         </section>
@@ -290,7 +286,7 @@ export default function Home() {
             <br />
             <em>builders starts here.</em>
           </h2>
-          <a className="btn" href="#apply">
+          <a className="btn" href="/apply">
             Apply to Conditra Hacks <ArrowUpRight size={18} />
           </a>
         </section>
@@ -315,14 +311,9 @@ export default function Home() {
           </summary>
           <p>
             This site uses no analytics or application database. Hosting may
-            process technical request data.{" "}
-            {email
-              ? "You choose whether to send your draft. Conditra Hacks reviews emailed answers for membership and follow-up. " +
-                retention +
-                " To request access or deletion, email " +
-                email +
-                "."
-              : "We are not collecting applications."}
+            process technical request data. Application answers are emailed for
+            membership review and follow-up. The application page explains how
+            to request deletion.
           </p>
         </details>
       </footer>
